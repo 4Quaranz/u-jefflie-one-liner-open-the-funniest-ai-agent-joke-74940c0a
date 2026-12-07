@@ -13,6 +13,13 @@ holds exactly the line and nothing else.
 import os
 import sys
 
+# The competition caps the line at 280 characters; the guard in main()
+# enforces this bound, so a future edit that lengthens the joke fails
+# loudly instead of submitting an over-long line.
+MAX_LEN = 280
+
+# The joke is written as concatenated literals so each source line stays
+# short and readable, while the entry itself remains a single line.
 # The joke: an AI agent that says sorry three times, cites a paper that
 # does not exist, then takes ten minutes to explain the two-second job
 # it had already finished. Three true agent habits in one breath — the
@@ -26,8 +33,8 @@ LINE = (
 
 
 def main() -> int:
-    if not 1 <= len(LINE) <= 280:
-        print(f"error: line is {len(LINE)} characters, must be 1-280",
+    if not 1 <= len(LINE) <= MAX_LEN:
+        print(f"error: line is {len(LINE)} characters, must be 1-{MAX_LEN}",
               file=sys.stderr)
         return 1
     if LINE.strip() == "" or "\n" in LINE:
